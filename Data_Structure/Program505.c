@@ -1,0 +1,95 @@
+#include<stdio.h>
+#include<stdlib.h>
+
+#pragma pack(1)
+typedef struct node 
+{
+    int data;
+    struct node *next;
+    struct node *prev;              //$
+
+}NODE,*PNODE,**PPNODE;
+
+
+void InsertFirst(PPNODE first , int iNo)
+{
+    PNODE newn = NULL;
+    newn = (PNODE) malloc (sizeof(NODE));
+    newn->data = iNo;
+    newn->next = NULL;
+    newn->prev = NULL;              //$
+
+    if(*first == NULL)
+    {
+        *first = newn;
+    }
+    else
+    {
+        (*first)->prev = newn;      //$
+        newn->next =*first;
+        *first = newn;
+    }
+
+}
+void InsertLast(PPNODE first , int iNo)
+{
+    PNODE newn = NULL;
+    PNODE temp = NULL;
+
+    newn = (PNODE) malloc (sizeof(NODE));
+    newn->data = iNo;
+    newn->next = NULL;
+    newn->prev = NULL;              //$
+
+    if(*first == NULL)
+    {
+        *first = newn;
+    }
+    else
+    {
+        
+    }
+}
+
+void DeleteFirst(PPNODE first)
+{
+    //logic
+}
+void DeleteLast(PPNODE first)
+{
+    //logic
+}
+void Display(PNODE first)
+{
+   
+}
+
+int Count(PNODE first)
+{
+    //logic
+    return 0;
+}
+
+void InsertAtPos(PPNODE first , int iNo , int iPos)
+{
+    //logic
+}
+void DeleteAtPos(PPNODE first ,  int iPos)
+{
+    //logic
+}
+
+int main()
+{
+    PNODE head = NULL;
+    int iRet = 0;
+
+    InsertFirst(&head,51);
+    InsertFirst(&head,21);
+    InsertFirst(&head,11);
+
+    Display(head);
+    iRet = Count(head);
+    printf("Number of nodes are :%d",iRet);
+    return EXIT_SUCCESS;
+}
