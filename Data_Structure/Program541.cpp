@@ -46,10 +46,29 @@ class SinglyCL
             }
             last->next = first;
 
+            iCount++;
+
         }
-        void InsertLast(int iNO)
+        void InsertLast(int iNo)
         {
-            
+            PNODE newn = NULL;
+            newn = new NODE;
+            newn->data = iNo;
+            newn->next = NULL;
+
+            if(first == NULL && last == NULL)
+            {
+                first = newn;
+                last = newn;
+            }
+            else
+            {
+                
+                last->next = newn;
+                last = newn; 
+            }
+            last->next = first;
+            iCount++;
         }
         void InsertAtPos(int iNO,int iPos)
         {
@@ -71,11 +90,14 @@ class SinglyCL
         {
             PNODE temp = NULL;
             temp = first;
+
+            cout<<"Elements in Linked list:"<<endl;
             do
             {
                 cout<<"|"<<temp->data<<"|->";
                 temp = temp->next;
             }while(temp != last->next);
+            cout<<endl;
         }
         int Count()
         {
@@ -87,6 +109,7 @@ class SinglyCL
 
 int main()
 {
+    int iRet = 0;
     SinglyCL obj;
 
     obj.InsertFirst(51);
@@ -94,6 +117,16 @@ int main()
     obj.InsertFirst(11);
 
     obj.Display();
+    iRet = obj.Count();
+    cout<<"No. of nodes : "<<iRet<<endl;
+
+    obj.InsertLast(101);
+    obj.InsertLast(111);
+    obj.InsertLast(121);
+
+    obj.Display();
+    iRet = obj.Count();
+    cout<<"No. of nodes : "<<iRet<<endl;
 
     return EXIT_SUCCESS;
 }
